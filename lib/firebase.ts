@@ -11,13 +11,6 @@ const firebaseConfig = {
     appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID
 };
 
-// Debugging: Check if keys are loaded
-console.log("Firebase Config Loaded:", {
-    apiKey: firebaseConfig.apiKey ? "Present" : "Missing",
-    authDomain: firebaseConfig.authDomain,
-    projectId: firebaseConfig.projectId
-});
-
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
